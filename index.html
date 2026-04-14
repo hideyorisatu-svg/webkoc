@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store Landing Page</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Menambahkan efek scroll mulus yang mengunci di setiap seksi */
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-color: #1a1a1a;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        /* Kelas yang ditambahkan via JS saat di-scroll */
+        header.scrolled {
+            background-color: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 5px;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icons svg {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            stroke: white;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-icons svg:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        /* --- BANNER UMUM --- */
+        .banner {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: start; /* Mengunci scroll di sini */
+        }
+
+        .banner-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .script-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: -20px;
+            z-index: 2;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .bold-text {
+            font-size: 5.5rem;
+            font-weight: 800;
+            color: white;
+            text-transform: capitalize;
+            line-height: 1.1;
+            text-align: center;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+
+        .btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        /* Panel Gambar Editorial */
+        .model-img {
+            position: absolute;
+            height: 70vh;
+            width: 32vw;
+            object-fit: cover;
+            z-index: 5;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            transition: transform 0.5s ease;
+        }
+
+        .banner:hover .model-img {
+            transform: scale(1.02);
+        }
+
+        /* --- SPECIFIC BANNERS --- */
+        
+        /* Tambahan gaya untuk deskripsi dan badge target */
+        .desc-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 15px;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .target-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Banner 1: Basic Series */
+        .bg-basic {
+            background-color: #b8c5c7; /* Warna pastel / soft */
+            justify-content: flex-end;
+            padding-right: 15%;
+        }
+        .bg-basic .model-img { left: 12%; top: 15vh; }
+        .btn-basic { background-color: #ffffff; color: #1a1a1a; }
+        .btn-basic:hover { background-color: #f0f0f0; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1);}
+
+        /* Banner 2: Active Series */
+        .bg-active {
+            background-color: #98a091; /* Hijau soft camo */
+            justify-content: flex-start;
+            padding-left: 15%;
+        }
+        .bg-active .model-img { right: 12%; top: 15vh; }
+        .btn-active { background-color: #2c3035; color: white; }
+        .btn-active:hover { background-color: #1a1c1f; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15);}
+
+        /* Banner 3: Signature Series */
+        .bg-signature {
+            background-color: #d4a373; /* Warna tropical/etnik */
+            justify-content: flex-end;
+            padding-right: 15%;
+        }
+        .bg-signature .model-img { left: 12%; top: 15vh; }
+        .btn-signature { background-color: #2b2b2b; color: white; }
+        .btn-signature:hover { background-color: #111; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.15);}
+
+        /* Banner 4: Custom Series */
+        .bg-custom {
+            background-color: #4a4a4a; /* Gelap / Premium */
+            justify-content: center;
+            align-items: center;
+        }
+        .bg-custom .model-img {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            opacity: 0.35;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .bg-custom:hover .model-img {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+        .bg-custom .banner-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- FEATURES / KEUNGGULAN STYLES --- */
+        .koc-features {
+            background-color: #151515;
+            color: white;
+            padding: 80px 10%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            scroll-snap-align: start; /* Supaya scroll berhenti presisi di sini */
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-item svg {
+            width: 45px;
+            height: 45px;
+            stroke: #d8bfaa; /* Aksen warna emas pucat/tan agar premium */
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-bottom: 25px;
+        }
+
+        .feature-item h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #999;
+        }
+        
+        /* --- FOOTER STYLES --- */
+        .main-footer {
+            background-color: #0f0f0f;
+            color: #fff;
+            padding: 80px 10% 30px;
+            scroll-snap-align: end; /* Memastikan scroll berhenti dengan mulus di akhir halaman */
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .footer-col h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #888;
+            max-width: 300px;
+        }
+
+        .links-col ul {
+            list-style: none;
+        }
+
+        .links-col a {
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 2.5;
+            transition: color 0.3s ease;
+        }
+
+        .links-col a:hover {
+            color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons svg {
+            width: 20px;
+            height: 20px;
+            stroke: #888;
+            fill: none;
+            transition: stroke 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icons svg:hover {
+            stroke: #fff;
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            max-width: 300px;
+        }
+
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #555;
+        }
+
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #222;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 11px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #fff;
+        }
+
+        /* --- RESPONSIVE DESIGN (MOBILE) --- */
+        @media (max-width: 900px) {
+            header { padding: 20px; }
+            nav ul { display: none; } /* Menyembunyikan menu di perangkat kecil */
+            .banner { 
+                flex-direction: column; 
+                justify-content: center !important; 
+                padding: 0 5%; 
+            }
+            .model-img { 
+                position: relative !important; 
+                left: auto !important; 
+                right: auto !important; 
+                top: auto !important;
+                width: 80vw; 
+                height: 45vh; 
+                margin-bottom: 30px;
+                transform: none !important;
+            }
+            .bg-custom .model-img {
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                width: 100%;
+                height: 100%;
+            }
+            .banner-content { 
+                position: relative; 
+                text-align: center;
+            }
+            .bold-text { font-size: 3.5rem; }
+            .script-text { font-size: 3.5rem; margin-bottom: -10px; }
+            
+            /* Tambahan responsive untuk fitur dan footer */
+            .koc-features {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 60px 5%;
+                gap: 20px;
+            }
+
+            .main-footer { padding: 60px 5% 20px; }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-col p { margin: 0 auto; }
+            .social-icons { justify-content: center; }
+            .newsletter-form { margin: 20px auto 0; }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* Mobile ekstra kecil */
+        @media (max-width: 500px) {
+            .koc-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">KOC</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Koleksi</a></li>
+                <li><a href="#">Order</a></li>
+                <li><a href="#">Hasil Produksi</a></li>
+                <li><a href="#">Mitra</a></li>
+                <li><a href="#">Kami</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <!-- User Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <!-- Heart Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <!-- Search Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <!-- Menu Icon (Mobile Only - visibility handled via display logic in real app, here always shown to match original) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="banner bg-basic">
+        <img src="https://images.unsplash.com/photo-1552874869-5c39ec9288dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="KOC Basic Series Model" class="model-img">
+        
+        <div class="banner-content">
+            <span class="script-text">KOC</span>
+            <h1 class="bold-text">Basic Series</h1>
+            <p class="desc-text">Pastel • Clean Sporty • Minimal Motif<br>Paling laku dengan kenyamanan dan desain *timeless*.</p>
+            <div class="target-badge">Komunitas Ibu & Instansi</div>
+            <a href="#" class="btn btn-basic">KOLEKSI BASIC</a>
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="banner bg-active">
+        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="KOC Active Series Model" class="model-img">
+        
+        <div class="banner-content">
+            <span class="script-text">KOC</span>
+            <h1 class="bold-text">Active Series</h1>
+            <p class="desc-text">Sporty • Soft Camo • Dynamic Lines<br>Gaya lebih modern dan dinamis untuk bebas bergerak.</p>
+            <div class="target-badge">Komunitas Aktif / Usia Muda</div>
+            <a href="#" class="btn btn-active">KOLEKSI ACTIVE</a>
+        </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="banner bg-signature">
+        <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="KOC Signature Series Model" class="model-img">
+        
+        <div class="banner-content">
+            <span class="script-text">KOC</span>
+            <h1 class="bold-text">Signature Series</h1>
+            <p class="desc-text">Tropical Refined • Etnik Modern<br>Tampil beda secara eksklusif untuk konten & branding.</p>
+            <div class="target-badge">Branding & Konten</div>
+            <a href="#" class="btn btn-signature">KOLEKSI SIGNATURE</a>
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="banner bg-custom">
+        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="KOC Custom Series" class="model-img">
+        
+        <div class="banner-content">
+            <span class="script-text">KOC</span>
+            <h1 class="bold-text">Custom Series</h1>
+            <p class="desc-text">Full Custom Design • Kualitas Premium<br>Solusi pakaian instansi komplit, termasuk *design fee*.</p>
+            <div class="target-badge">Proyek Khusus (Big Order)</div>
+            <a href="#" class="btn btn-basic">BUAT PESANAN CUSTOM</a>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN KOC (FEATURES) -->
+    <section class="koc-features">
+        <!-- Feature 1 -->
+        <div class="feature-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 3h12l4 6-10 13L2 9Z"></path>
+            </svg>
+            <h3>Bahan Premium</h3>
+            <p>Material pilihan terbaik yang menjamin kenyamanan maksimal dan keawetan produk.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="feature-item">
+            <svg viewBox="0 0 24 24">
+                <path d="m12 19 7-7 3 3-7 7-3-3z"></path>
+                <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="m2 2 7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+            <h3>Desain Eksklusif</h3>
+            <p>Tim desain kami siap mewujudkan identitas unik komunitas Anda dari nol.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-item">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <h3>Tepat Waktu</h3>
+            <p>Proses produksi terukur dengan jaminan ketepatan waktu pengiriman sesuai SLA.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <h3>Garansi Kualitas</h3>
+            <p>Kontrol kualitas ketat yang dijamin dengan garansi penukaran produk cacat.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Kolom 1: Info Brand -->
+            <div class="footer-col brand-col">
+                <div class="footer-logo">KOC</div>
+                <p>Spesialis pakaian seragam komunitas dan instansi dengan desain modern, dinamis, dan kualitas premium yang dibuat khusus untuk Anda.</p>
+            </div>
+            
+            <!-- Kolom 2: Link Koleksi -->
+            <div class="footer-col links-col">
+                <h3>Eksplorasi</h3>
+                <ul>
+                    <li><a href="#">Koleksi Basic</a></li>
+                    <li><a href="#">Koleksi Active</a></li>
+                    <li><a href="#">Signature Series</a></li>
+                    <li><a href="#">Custom Order</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kolom 3: Link Informasi -->
+            <div class="footer-col links-col">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kemitraan</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Konfirmasi Pembayaran</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kolom 4: Newsletter & Sosial -->
+            <div class="footer-col newsletter-col">
+                <h3>Terhubung</h3>
+                <p>Dapatkan informasi terbaru mengenai rilis produk dan penawaran eksklusif dari kami.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Alamat Email Anda" required>
+                    <button type="submit">→</button>
+                </form>
+                
+                <div class="social-icons">
+                    <!-- Instagram -->
+                    <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <!-- WhatsApp (Ikon Telepon) -->
+                    <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <!-- Email -->
+                    <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bawah / Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 KOC FASHION. ALL RIGHTS RESERVED.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript sederhana untuk efek header saat discroll -->
+    <script>
+        const header = document.getElementById('main-header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
